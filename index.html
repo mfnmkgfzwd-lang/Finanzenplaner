@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pink Finance">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Pink Finance ♡</title>
+<style>
+:root{--pink:#b34f7d;--deep:#934064;--rose:#e6a8c1;--pale:#fff4f8;--cream:#fffafd;--line:#f0d7e2;--ink:#654457;--muted:#a77d91;--green:#4d9b78;--red:#c45170;--shadow:0 8px 24px #a94e7412}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fcecf3 0,#fff8fb 300px,#fffafd 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
+header{max-width:760px;margin:auto;padding:22px 18px 10px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-size:27px;color:var(--deep);font-weight:bold}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}.heart{width:45px;height:45px;border-radius:50%;background:#f6dce8;display:grid;place-items:center;color:var(--pink);font-size:22px}
+main{max-width:760px;margin:auto;padding:8px 14px 22px}.monthrow{display:flex;gap:10px;align-items:center;margin:8px 2px 14px}.monthrow input{max-width:180px}
+.card{background:#fff;border:1px solid #f5e4eb;border-radius:22px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:700;color:var(--muted)}.big{font-size:34px;font-weight:750;color:var(--deep);margin:7px 0}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.divider{height:1px;background:var(--line);margin:13px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff8fb;border-radius:15px;padding:12px}.stat strong{display:block;color:var(--deep);font-size:18px;margin-top:5px}
+.bar{height:13px;background:#f5e5ec;border-radius:30px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e7a9c2,#b34f7d);border-radius:30px;width:0}
+input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffafd;color:var(--ink);outline:none;min-height:44px}input:focus,select:focus{border-color:#d58cab;box-shadow:0 0 0 3px #f8e5ed}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:10px 0 5px}
+button{border:0;border-radius:13px;padding:12px 15px;background:var(--pink);color:white;font-weight:700;cursor:pointer;min-height:43px}button.secondary{background:#f8e7ef;color:var(--deep)}button.ghost{background:transparent;color:var(--pink);padding:7px}button.danger{background:#fff0f3;color:var(--red)}button:active{transform:scale(.98)}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffafcF2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}
+.tabs button{flex:1;max-width:180px;background:transparent;color:var(--muted);font-size:11px;padding:8px 4px}.tabs button.active{background:#f8e5ed;color:var(--deep)}
+.tabicon{display:block;font-size:19px;margin-bottom:3px}
+.category{padding:12px;background:#fff8fb;border-radius:15px;margin:9px 0}.category .emoji{font-size:21px;margin-right:8px}
+.expense{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f7eaf0}.expense:last-child{border:0}.expense .desc{flex:1;min-width:0}.expense strong{display:block;overflow-wrap:anywhere}.expense small{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.hidden{display:none!important}.notice{background:#fff1f6;border-radius:13px;padding:11px;color:var(--deep);font-size:12px;line-height:1.5}
+h2{font-size:18px;color:var(--deep);margin:0 0 12px}h3{font-size:14px;color:var(--deep);margin:5px 0}
+.smallbtn{padding:7px 10px;min-height:34px;font-size:12px}
+footer{text-align:center;color:#bc91a5;font-size:10px;padding:15px}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}.card{padding:21px}.big{font-size:40px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Pink Finance ♡</div><div class="sub">DEIN GELD. DEIN ÜBERBLICK.</div></div><div class="heart">♡</div></header>
+<main>
+  <div class="monthrow"><span class="muted">Monat</span><input id="month" type="month"></div>
+  <section id="overview">
+    <div class="card">
+      <div class="eyebrow">NOCH FREI VERFÜGBAR</div><div class="big" id="remaining">0,00 €</div>
+      <div class="muted">Nach Fixkosten, Sparziel und erfassten Ausgaben</div>
+      <div class="divider"></div>
+      <div class="stats">
+        <div class="stat"><span class="muted">Einnahmen</span><strong id="incomeStat">0 €</strong></div>
+        <div class="stat"><span class="muted">Fixkosten</span><strong id="fixedStat">0 €</strong></div>
+        <div class="stat"><span class="muted">Sparziel</span><strong id="savingStat">0 €</strong></div>
+        <div class="stat"><span class="muted">Ausgegeben</span><strong id="spentStat">0 €</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><h2>Dein Ausgaben-Barometer</h2><strong id="percent">0 %</strong></div>
+      <div class="bar"><div class="fill" id="progress"></div></div>
+      <div class="row" style="margin-top:9px"><span class="muted">Budget für variable Ausgaben</span><span class="muted" id="variableBudget">0 €</span></div>
+      <p class="muted" id="budgetMessage">Dein Monat im Überblick ♡</p>
+    </div>
+    <div class="card"><h2>Kategorien</h2><div id="categorySummary"></div></div>
+    <div class="card"><h2>Letzte Ausgaben</h2><div id="recentExpenses"></div></div>
+  </section>
+  <section id="expenses" class="hidden">
+    <div class="card"><h2>Neue Ausgabe ♡</h2>
+      <label for="expenseDesc">Beschreibung</label><input id="expenseDesc" placeholder="z. B. Wocheneinkauf">
+      <div class="grid2"><div><label for="expenseAmount">Betrag (€)</label><input id="expenseAmount" type="number" min="0" step=".01" placeholder="45,90"></div><div><label for="expenseDate">Datum</label><input id="expenseDate" type="date"></div></div>
+      <label for="expenseCategory">Kategorie</label><select id="expenseCategory"></select>
+      <button id="addExpense" style="width:100%;margin-top:14px">＋ Ausgabe speichern</button>
+    </div>
+    <div class="card"><div class="row"><h2>Alle Ausgaben</h2><strong id="expenseTotal">0 €</strong></div><div id="expenseList"></div></div>
+  </section>
+  <section id="settings" class="hidden">
+    <div class="card"><h2>Einnahmen & Sparziel</h2>
+      <label for="income">Monatliches Einkommen (€)</label><input id="income" type="number" min="0" step=".01">
+      <label for="saving">Monatliches Sparziel (€)</label><input id="saving" type="number" min="0" step=".01">
+      <button id="saveBasics" style="width:100%;margin-top:12px">Änderungen übernehmen</button>
+    </div>
+    <div class="card"><div class="row"><h2>Fixkosten</h2><strong id="fixedTotalLabel">0 €</strong></div><div id="fixedList"></div>
+      <div class="divider"></div><h3>Fixkosten hinzufügen</h3>
+      <label for="fixedName">Bezeichnung</label><input id="fixedName" placeholder="z. B. Autoversicherung">
+      <label for="fixedAmount">Monatlicher Betrag (€)</label><input id="fixedAmount" type="number" min="0" step=".01" placeholder="65">
+      <button id="addFixed" class="secondary" style="width:100%;margin-top:10px">＋ Fixkosten hinzufügen</button>
+    </div>
+    <div class="card"><div class="row"><h2>Kategorien</h2></div><div id="categorySettings"></div>
+      <div class="divider"></div><label for="newCategory">Eigene Kategorie</label><input id="newCategory" placeholder="z. B. Urlaub">
+      <button id="addCategory" class="secondary" style="width:100%;margin-top:10px">＋ Kategorie hinzufügen</button>
+    </div>
+    <div class="card"><h2>Daten & Backup</h2><p class="muted">Deine Daten bleiben auf diesem Gerät im Browser gespeichert. Erstelle regelmäßig ein Backup, besonders bevor du Safari-Daten löschst oder das iPhone wechselst.</p>
+      <div class="actions"><button id="exportData" class="secondary">Backup exportieren</button><button id="importButton" class="secondary">Backup importieren</button></div>
+      <input id="importFile" type="file" accept="application/json,.json" class="hidden">
+      <div class="notice" style="margin-top:12px">Pink Finance verbindet sich nicht mit deiner Bank. Bitte teile exportierte Backups nicht mit anderen Personen – sie enthalten deine Finanzdaten.</div>
+      <button id="resetData" class="danger" style="width:100%;margin-top:14px">Alle Daten löschen</button>
+    </div>
+  </section>
+  <footer>PINK FINANCE · YOUR MONEY, YOUR RULES ♡</footer>
+</main>
+<nav class="tabs">
+  <button class="active" data-tab="overview"><span class="tabicon">♡</span>Übersicht</button>
+  <button data-tab="expenses"><span class="tabicon">＋</span>Ausgaben</button>
+  <button data-tab="settings"><span class="tabicon">⚙</span>Einstellungen</button>
+</nav>
+<script>
+const KEY='pink-finance-v1';
+const defaultState=()=>({income:2500,saving:200,fixed:[{id:1,name:'Miete',amount:750},{id:2,name:'Strom & Internet',amount:80},{id:3,name:'Versicherungen',amount:70},{id:4,name:'Abos',amount:30}],categories:[{id:1,name:'Lebensmittel',emoji:'🛒'},{id:2,name:'Sprit',emoji:'⛽'},{id:3,name:'Freizeit',emoji:'☕'},{id:4,name:'Shopping',emoji:'🛍️'},{id:5,name:'Drogerie',emoji:'🧴'},{id:6,name:'Sonstiges',emoji:'✨'}],expenses:[],nextId:7});
+let state=loadState();
+function loadState(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.expenses)?x:defaultState()}catch{return defaultState()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const selectedMonth=()=> $('month').value || new Date().toISOString().slice(0,7);
+const monthExpenses=()=>state.expenses.filter(x=>x.date.slice(0,7)===selectedMonth());
+const sum=a=>a.reduce((s,x)=>s+(Number(x.amount)||0),0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function totals(){const fixed=sum(state.fixed),spent=sum(monthExpenses()),budget=Number(state.income)-fixed-Number(state.saving);return{fixed,spent,budget,remaining:budget-spent}}
+function render(){
+  const t=totals(), pct=t.budget>0?Math.min(100,t.spent/t.budget*100):(t.spent>0?100:0);
+  $('remaining').textContent=money(t.remaining);$('remaining').style.color=t.remaining<0?'#c45170':'#934064';
+  $('incomeStat').textContent=money(state.income);$('fixedStat').textContent=money(t.fixed);$('savingStat').textContent=money(state.saving);$('spentStat').textContent=money(t.spent);
+  $('percent').textContent=Math.round(pct)+' %';$('progress').style.width=pct+'%';$('progress').style.background=pct>=100?'#c45170':pct>=75?'#d58aa9':'linear-gradient(90deg,#e7a9c2,#b34f7d)';
+  $('variableBudget').textContent=money(t.budget);
+  $('budgetMessage').textContent=t.budget<0?'Deine Fixkosten und dein Sparziel übersteigen deine Einnahmen.':t.remaining<0?'Achtung: Dein variables Budget ist überschritten.':pct>=75?'Dein Budget wird langsam knapp.':'Du bist gut im Rahmen – weiter so! ♡';
+  $('categorySummary').innerHTML=state.categories.map(c=>{const v=sum(monthExpenses().filter(x=>x.categoryId===c.id));const cap=Number(c.monthlyLimit)>0?Number(c.monthlyLimit):0;const w=cap>0?Math.min(100,v/cap*100):0;const left=cap-v;return `<div class="category"><div class="row"><span><span class="emoji">${c.emoji||'♡'}</span>${esc(c.name)}</span><strong>${money(v)}</strong></div>${cap>0?`<div class="bar" style="height:7px;margin-top:9px"><div class="fill" style="width:${w}%;background:${v>cap?'#c45170':w>=80?'#d58aa9':'linear-gradient(90deg,#e7a9c2,#b34f7d)'}"></div></div><div class="row" style="margin-top:7px"><span class="muted">Limit: ${money(cap)}</span><span class="muted" style="color:${left<0?'#c45170':'#a77d91'}">${left<0?'Überschritten um '+money(Math.abs(left)):'Noch '+money(left)+' übrig'}</span></div>`:'<div class="muted" style="margin-top:5px">Kein Monatslimit festgelegt</div>'}</div>`}).join('')||'<p class="muted">Noch keine Kategorien vorhanden.</p>';
+  const recent=monthExpenses().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+  $('recentExpenses').innerHTML=recent.length?recent.map(expenseHTML).join(''):'<p class="muted">Noch keine Ausgaben erfasst. ♡</p>';
+  $('expenseTotal').textContent=money(t.spent);
+  $('expenseList').innerHTML=monthExpenses().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(expenseHTML).join('')||'<p class="muted">In diesem Monat gibt es noch keine Ausgaben.</p>';
+  $('income').value=state.income;$('saving').value=state.saving;$('fixedTotalLabel').textContent=money(t.fixed);
+  $('fixedList').innerHTML=state.fixed.map(f=>`<div class="category"><div class="row"><div style="flex:1"><input aria-label="Fixkostenname" data-fixed-name="${f.id}" value="${esc(f.name)}"></div><div style="width:112px"><input aria-label="Fixkostenbetrag" data-fixed-amount="${f.id}" type="number" min="0" step=".01" value="${f.amount}"></div><button class="danger smallbtn" data-delete-fixed="${f.id}">×</button></div></div>`).join('')||'<p class="muted">Noch keine Fixkosten angelegt.</p>';
+  $('categorySettings').innerHTML=state.categories.map(c=>`<div class="category"><div class="row"><div style="flex:1"><label>Kategoriename</label><input aria-label="Kategoriename" data-cat-name="${c.id}" value="${esc(c.name)}"></div><button class="danger smallbtn" data-delete-cat="${c.id}">×</button></div><label>Maximalbetrag pro Monat (€)</label><input aria-label="Monatliches Kategorienlimit" data-cat-limit="${c.id}" type="number" min="0" step=".01" placeholder="Kein Limit" value="${Number(c.monthlyLimit)>0?c.monthlyLimit:''}"><small class="muted">Leer lassen oder 0 = kein Limit</small></div>`).join('');
+  $('expenseCategory').innerHTML=state.categories.map(c=>`<option value="${c.id}">${c.emoji||'♡'} ${esc(c.name)}</option>`).join('');
+}
+function expenseHTML(x){const c=state.categories.find(c=>c.id===x.categoryId);return `<div class="expense"><div class="desc"><strong>${esc(x.description)}</strong><small>${esc(x.date)} · ${esc(c?.name||'Gelöschte Kategorie')}</small></div><strong>− ${money(x.amount)}</strong><button class="danger smallbtn" data-delete-expense="${x.id}" aria-label="Ausgabe löschen">×</button></div>`}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));['overview','expenses','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+$('month').value=new Date().toISOString().slice(0,7);$('month').addEventListener('change',render);
+$('expenseDate').value=new Date().toISOString().slice(0,10);
+$('addExpense').addEventListener('click',()=>{const description=$('expenseDesc').value.trim(),amount=Number($('expenseAmount').value),date=$('expenseDate').value,categoryId=Number($('expenseCategory').value);if(!description||!Number.isFinite(amount)||amount<=0||!date||!categoryId){alert('Bitte Beschreibung, gültigen Betrag, Datum und Kategorie eintragen.');return}state.expenses.push({id:Date.now(),description,amount:Math.round(amount*100)/100,date,categoryId});$('expenseDesc').value='';$('expenseAmount').value='';save();document.querySelector('[data-tab="overview"]').click();});
+$('saveBasics').addEventListener('click',()=>{state.income=Math.max(0,Number($('income').value)||0);state.saving=Math.max(0,Number($('saving').value)||0);save();alert('Einnahmen und Sparziel wurden aktualisiert. ♡')});
+$('addFixed').addEventListener('click',()=>{const name=$('fixedName').value.trim(),amount=Number($('fixedAmount').value);if(!name||!Number.isFinite(amount)||amount<0){alert('Bitte Bezeichnung und gültigen Betrag eingeben.');return}state.fixed.push({id:Date.now(),name,amount});$('fixedName').value='';$('fixedAmount').value='';save()});
+$('addCategory').addEventListener('click',()=>{const name=$('newCategory').value.trim();if(!name)return;state.categories.push({id:Date.now(),name,emoji:'♡'});$('newCategory').value='';save()});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.fixedName){const f=state.fixed.find(x=>x.id===Number(el.dataset.fixedName));if(f){f.name=el.value;save()}}if(el.dataset.fixedAmount){const f=state.fixed.find(x=>x.id===Number(el.dataset.fixedAmount));if(f){f.amount=Math.max(0,Number(el.value)||0);save()}}if(el.dataset.catName){const c=state.categories.find(x=>x.id===Number(el.dataset.catName));if(c){c.name=el.value;save()}}if(el.dataset.catLimit){const c=state.categories.find(x=>x.id===Number(el.dataset.catLimit));if(c){const value=Number(el.value);c.monthlyLimit=el.value.trim()===''||!Number.isFinite(value)||value<=0?0:Math.round(value*100)/100;save()}}});
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.deleteFixed){state.fixed=state.fixed.filter(x=>x.id!==Number(el.dataset.deleteFixed));save()}if(el.dataset.deleteCat){const id=Number(el.dataset.deleteCat);if(confirm('Kategorie löschen? Bereits erfasste Ausgaben bleiben erhalten.')){state.categories=state.categories.filter(x=>x.id!==id);save()}}if(el.dataset.deleteExpense){if(confirm('Diese Ausgabe wirklich löschen?')){state.expenses=state.expenses.filter(x=>x.id!==Number(el.dataset.deleteExpense));save()}}});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pink-finance-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)});
+$('importButton').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.expenses)||!Array.isArray(x.fixed)||!Array.isArray(x.categories))throw Error();if(confirm('Backup importieren? Deine aktuellen Daten werden ersetzt.')){state={...defaultState(),...x};delete state.exportedAt;save();alert('Backup erfolgreich importiert. ♡')}}catch{alert('Diese Datei ist kein gültiges Pink Finance-Backup.')}e.target.value=''});
+$('resetData').addEventListener('click',()=>{if(confirm('Wirklich alle Einnahmen, Fixkosten, Kategorien und Ausgaben löschen? Das kann nicht rückgängig gemacht werden.')){state=defaultState();save()}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
